@@ -1,0 +1,367 @@
+def QuantumLatin.IsBasis : {I V : Type} →
+  [Fintype I] → [inst : NormedAddCommGroup V] → [InnerProductSpace ℂ V] → (I → V) → Prop :=
+fun {I V} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℂ V] v => ∃ B, ⇑B = v
+def QuantumLatin.IsFamily : {R A : Type} → [Fintype A] → (R → A × A → QuantumLatin.Space A) → Prop :=
+fun {R A} [Fintype A] v =>
+  (∀ (i : R) (r : A), QuantumLatin.IsBasis fun c => v i (r, c)) ∧
+    (∀ (i : R) (c : A), QuantumLatin.IsBasis fun r => v i (r, c)) ∧
+      (∀ (i j : R), i ≠ j → QuantumLatin.IsBasis fun x => v i x ⊗ₜ[ℂ] v j x) ∧
+        ∀ (i : R) (x y : A × A) (z : ℂ), v i x = z • v i y → x = y
+QuantumLatin.eventual_hilbert (r : ℕ) (hr : 2 ≤ r) :
+  ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → ∃ (v : Fin r → Fin n × Fin n → EuclideanSpace ℂ (Fin n)), QuantumLatin.IsFamily v
+QuantumLatin.upper {A R : Type} [Fintype A] [Fintype R] [Nontrivial A] {v : R → A × A → QuantumLatin.Space A}
+  (h : QuantumLatin.IsFamily v) : 2 * Fintype.card R ≤ Fintype.card A - 1
+QuantumLatin.upper_strict {A R : Type} [Fintype A] [Fintype R] [Nontrivial A] {v : R → A × A → QuantumLatin.Space A}
+  (h : QuantumLatin.IsFamily v) : 5 * Fintype.card R < 2 * (Fintype.card A - 1)
+'QuantumLatin.eventual_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.cycle_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Overlap.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumLatin.order27_hilbert : ∃ v, QuantumLatin.IsFamily v
+QuantumLatin.order32_hilbert : ∃ v, QuantumLatin.IsFamily v
+'QuantumLatin.order27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.order27_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.order32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.order32_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumLatin.upper_rank {A R : Type} [Fintype A] {v : R → A × A → QuantumLatin.Space A} [Fintype R] [Nontrivial A]
+  (h : QuantumLatin.IsFamily v) : 3 * Fintype.card R ≤ Fintype.card A
+QuantumLatin.upper_finite {A R : Type} [Fintype A] [Fintype R] {v : R → A × A → QuantumLatin.Space A} [Nontrivial A]
+  [Nonempty R] (h : QuantumLatin.IsFamily v) (k : ℕ) (hk : 2 ≤ k)
+  (hpk : (↑(Fintype.card A) - 1) / ↑(Fintype.card R) < ↑k + 1) :
+  have n := ↑(Fintype.card A);
+  have r := ↑(Fintype.card R);
+  have p := (n - 1) / r;
+  have q := n / (r + 1);
+  have α := (↑k + 1 - p) / (↑k - 1);
+  have C := ↑k * (p - 1) / α;
+  n ≤ C / (↑k - 1) * ↑((⌈C⌉₊ - 2).choose (k - 2)) * (q ^ (k - 1) - 1)
+QuantumLatin.Rank.qmax_greatest {n : ℕ} (hn : 2 ≤ n) :
+  IsGreatest {r | QuantumLatin.M (Fin r) n} (QuantumLatin.Rank.qmax n)
+QuantumLatin.Rank.qmax_sublinear : Filter.Tendsto (fun n => ↑(QuantumLatin.Rank.qmax n) / ↑n) Filter.atTop (nhds 0)
+'QuantumLatin.Rank.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.wt_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.wt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.wt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.wt_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.basis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.norm_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.entry_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.row_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.col_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.pair_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.product_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.proj_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.inner_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mass_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.upper_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.upper_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.plane_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.proj_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.row_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.row_inner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.select_projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.rank_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.rank_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mem_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.supp_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.supp_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.supp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mem_offRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.card_offRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mem_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.small_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.small_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_rank_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.hit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.dim_coordSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.growth_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.coordMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.coordMass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.not_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.coordMass_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.dim_of_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.choose_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.slice_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.slice_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.slice_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mass_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mass_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.power_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.finite_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.pick_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_finite_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_cutoff_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.parameter_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.qmax_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.qmax_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.qmax_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.qmax_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.qmax_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumLatin.upper_plogp {A R : Type} [Fintype A] [Fintype R] {v : R → A × A → QuantumLatin.Space A} [Nontrivial A]
+  [Nonempty R] (h : QuantumLatin.IsFamily v) (hl : 1000000 ≤ Real.log ((↑(Fintype.card A) - 1) / ↑(Fintype.card R))) :
+  have p := (↑(Fintype.card A) - 1) / ↑(Fintype.card R);
+  Real.log ↑(Fintype.card A) ≤ p * Real.log p + 300000 * p
+QuantumLatin.Rank.qmax_asymptotic :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ↑(QuantumLatin.Rank.qmax n) ≤
+      ↑n / Real.log ↑n * (Real.log (Real.log ↑n) - Real.log (Real.log (Real.log ↑n)) + 300001)
+QuantumLatin.Effective.of_avoid {r z L n : ℕ} (hr : 2 ≤ r) (hz : 2 * r ≤ z) (hL : 1 ≤ L)
+  (avoid : QuantumLatin.Effective.Avoid z L) (hn : 2 ^ 20 * z ^ 10 * L ^ 3 ≤ n) : QuantumLatin.M (Fin r) n
+QuantumLatin.Effective.uniform_hilbert {n r₀ : ℕ} (hr₀ : 2 ≤ r₀)
+  (avoid : ∀ (r : ℕ), r₀ ≤ r → QuantumLatin.Effective.Avoid (2 * r + 1) ⌈↑(2 * r + 1) ^ (64 / 15)⌉₊)
+  (hn : 2 ^ 23 * (3 * ↑r₀) ^ (114 / 5) ≤ ↑n) :
+  have x := (↑n / 2 ^ 23) ^ (5 / 114);
+  have r := ⌊x / 3⌋₊;
+  r₀ ≤ r ∧ x / 6 ≤ ↑r ∧ ∃ v, QuantumLatin.IsFamily v
+QuantumLatin.Brun.avoid {z : ℕ} (hz : 1 < z) (f g : ℕ → ℕ) :
+  ∃ t < z ^ 30, ∀ (p : ℕ), Nat.Prime p → 3 ≤ p → p ≤ z → ¬t ≡ f p [MOD p] ∧ ¬t ≡ g p [MOD p]
+QuantumLatin.effective_bound {r n : ℕ} (hr : 2 ≤ r) (hn : 2 ^ 20 * (2 * r) ^ 100 ≤ n) : QuantumLatin.M (Fin r) n
+QuantumLatin.effective_hilbert {r n : ℕ} (hr : 2 ≤ r) (hn : 2 ^ 20 * (2 * r) ^ 100 ≤ n) : ∃ v, QuantumLatin.IsFamily v
+QuantumLatin.effective_lower {n : ℕ} (hn : 2 ^ 220 ≤ n) :
+  have x := (↑n / 2 ^ 20) ^ 100⁻¹;
+  x / 4 ≤ ↑(QuantumLatin.Rank.qmax n)
+'QuantumLatin.Rank.cell_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.cellSpan_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.cellSpan_dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.projectedDim_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.projectedDim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.projectedDim_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.projectedDim_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.columnAction_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.hit_span_le_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.leverage_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.leverage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.card_in_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.dim_le_projected_add_leverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.supp_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.leverage_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.retain_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.sum_dim_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mass_cells_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.starting_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.supp_subset_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.dim_le_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.removal_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.reduce_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.log_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.log_two_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.log_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.reduced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.local_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mem_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.test_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.tests_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.tests_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.testSize_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.testSize_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.reverse_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.mem_lowerSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.frequency_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.rank_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.deficit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.surplus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.surplus_le_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.reverse_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.frequency_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.rare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.average_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_plogp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper_plogp_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Rank.qmax_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.Factor.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.Triple.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.of_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.Rough.of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.Rough.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.Rough.oddRough' depends on axioms: [propext]
+'QuantumLatin.Effective.Rough.coprime_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.OddRough.two' depends on axioms: [propext]
+'QuantumLatin.Effective.OddRough.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.OddRough.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.OddRough.rough' depends on axioms: [propext]
+'QuantumLatin.Effective.Avoid.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.ceil_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.of_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.uniform_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.effective_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.polynomial_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Effective.Rough.factor' depends on axioms: [propext]
+'QuantumLatin.Effective.threshold' depends on axioms: [propext]
+'QuantumLatin.Effective.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.cost_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.two_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.weight_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.density_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.count_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.count_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.tolerance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.block_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.depth_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.discrepancy_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.budget_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.effective_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.effective_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.effective_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.length_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.length_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Brun.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumLatin.I.iff_hilbert {R : Type} {m d : ℕ} : QuantumLatin.I R m d ↔ 2 ≤ m ∧ ∃ v, QuantumLatin.IsIncompleteFamily v
+QuantumLatin.I.weighted {R : Type} {m k : ℕ} (hk : 0 < k) (master : QuantumLatin.C (Option R) k) (d : Fin k → ℕ)
+  (input : ∀ (a : Fin k), QuantumLatin.I R m (d a)) : QuantumLatin.I R (m * k) (∑ a, d a)
+QuantumLatin.I.weighted_fill {R : Type} {m k h : ℕ} (hk : 0 < k) (master : QuantumLatin.C (Option R) k) (d : Fin k → ℕ)
+  (input : ∀ (a : Fin k), QuantumLatin.I R m (d a)) (hs : ∑ a, d a = h) (filler : h = 0 ∨ QuantumLatin.M R h) :
+  QuantumLatin.M R (m * k + h)
+QuantumLatin.I.fill {R : Type} {m d : ℕ} (Q : QuantumLatin.I R m d) (F : QuantumLatin.M R d) : QuantumLatin.M R (m + d)
+QuantumLatin.M.delete {R : Type} {m : ℕ} (h : QuantumLatin.M R (m + 1)) (hm : 2 ≤ m) : QuantumLatin.I R m 1
+QuantumLatin.IC.inflate {R : Type} {a v s : ℕ} (L : QuantumLatin.IC R v s) (Q : QuantumLatin.M R a) (ha : 2 ≤ a)
+  (hv : 0 < v) : QuantumLatin.I R (a * v) (a * s)
+QuantumLatin.I.scale {R : Type} {m d k : ℕ} (Q : QuantumLatin.I R m d) (hk : 0 < k) (L : QuantumLatin.C R k) :
+  QuantumLatin.I R (k * m) (k * d)
+QuantumLatin.layers {u v s k : ℕ} (hu : 3 ≤ u) (hv : 2 ≤ v) (hk : 5 ≤ k) (one : s = 1 → k = 11 ∨ k = 13)
+  (U : QuantumLatin.C (Fin 2) u) (V : QuantumLatin.IC (Fin 2) v s) (K : QuantumLatin.C (Fin 4) k) :
+  QuantumLatin.I (Fin 2) (u * v * k) (u * s * k)
+QuantumLatin.asym_switch {a b : ℕ} (ha : 2 ≤ a) (hb : 3 ≤ b) (A : QuantumLatin.HasCompanions 1 a)
+  (B : QuantumLatin.HasCompanions 2 b) : QuantumLatin.M (Fin 2) (a * b)
+QuantumLatin.switch_required {a b : ℕ} (ha : a ∈ [7, 8, 11, 13, 17, 19, 23, 29, 41])
+  (hb : b ∈ [11, 13, 17, 19, 23, 29, 41]) : QuantumLatin.M (Fin 2) (a * b)
+QuantumLatin.complete2 (n : ℕ) (hn : 3 ≤ n) (h₆ : n ≠ 6) : QuantumLatin.C (Fin 2) n
+QuantumLatin.complete3 (n : ℕ) : 4 ≤ n → n ≠ 6 → n ≠ 10 → QuantumLatin.C (Option (Fin 2)) n
+QuantumLatin.complete4 (n : ℕ) : 5 ≤ n → n ≠ 6 → n ≠ 10 → QuantumLatin.C (Fin 4) n
+QuantumLatin.pairs_short (n : ℕ) : 5639 ≤ n → QuantumLatin.M (Fin 2) n
+QuantumLatin.pairs_certificate {n : ℕ} (hn : 1239 ≤ n) : QuantumLatin.M (Fin 2) n
+QuantumLatin.pairs_hilbert {n : ℕ} (hn : 1239 ≤ n) : ∃ v, QuantumLatin.IsFamily v
+'QuantumLatin.I.iff_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.weighted_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.M.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.IC.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.asym_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.switch_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.complete2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.complete3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.complete4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.pairs_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.pairs_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.pairs_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.weighted_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.fill_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.M.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.M.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.M.scale_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.layers_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.layers_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.layers_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.switch_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.switch_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ClassicalMaster.split_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ClassicalMaster.finite_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_four_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_four_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_four_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_master_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_three_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_three_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_pair_of_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.all_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Weights.available_cons' depends on axioms: [propext, Quot.sound]
+'QuantumLatin.I.weighted_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.I.weighted_list_of_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.M.weighted_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.M.weighted_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Cutoff.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Cutoff.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Cutoff.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Cutoff.forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Cutoff.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.cutoff5639' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.exact_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.begin_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Pair.Certificate.run_1239_120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_1' depends on axioms: [propext]
+'QuantumLatin.c4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_4_2_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_13_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_13_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_13_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.ic_13_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.c4_46' depends on axioms: [propext, Classical.choice, Quot.sound]

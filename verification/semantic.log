@@ -1,0 +1,101 @@
+def QuantumLatin.IsBasis : {I V : Type} →
+  [Fintype I] → [inst : NormedAddCommGroup V] → [InnerProductSpace ℂ V] → (I → V) → Prop :=
+fun {I V : Type} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℂ V] (v : I → V) =>
+  ∃ (B : OrthonormalBasis I ℂ V), ⇑B = v
+def QuantumLatin.IsFamily : {R A : Type} → [Fintype A] → (R → A × A → Space A) → Prop :=
+fun {R A} [Fintype A] v =>
+  (∀ (i : R) (r : A), IsBasis fun c => v i (r, c)) ∧
+    (∀ (i : R) (c : A), IsBasis fun r => v i (r, c)) ∧
+      (∀ (i j : R), i ≠ j → IsBasis fun x => v i x ⊗ₜ[ℂ] v j x) ∧
+        ∀ (i : R) (x y : A × A) (z : ℂ), v i x = z • v i y → x = y
+QuantumLatin.eventual_hilbert (r : ℕ) (hr : 2 ≤ r) :
+  ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → ∃ (v : Fin r → Fin n × Fin n → EuclideanSpace ℂ (Fin n)), IsFamily v
+QuantumLatin.upper {A R : Type} [Fintype A] [Fintype R] [Nontrivial A] {v : R → A × A → Space A} (h : IsFamily v) :
+  2 * Fintype.card R ≤ Fintype.card A - 1
+def FormalAudit.PaperFamily : {R A : Type} → [Fintype A] → (R → A × A → EuclideanSpace ℂ A) → Prop :=
+fun {R A} [Fintype A] v =>
+  (∀ (i : R) (r : A), FormalAudit.Full fun c => v i (r, c)) ∧
+    (∀ (i : R) (c : A), FormalAudit.Full fun r => v i (r, c)) ∧
+      (∀ (i j : R), i ≠ j → FormalAudit.Full fun x => v i x ⊗ₜ[ℂ] v j x) ∧
+        ∀ (i : R), Function.Injective fun x => FormalAudit.line (v i x)
+FormalAudit.eventual_exact (r : ℕ) (hr : 2 ≤ r) :
+  ∃ (N : ℕ),
+    2 ≤ N ∧
+      ∀ (n : ℕ),
+        N ≤ n →
+          ∃ (v : Fin r → Fin n × Fin n → EuclideanSpace ℂ (Fin n)),
+            FormalAudit.PaperFamily v ∧
+              (∀ (i : Fin r) (x : Fin n × Fin n), Module.finrank ℂ ↥(FormalAudit.line (v i x)) = 1) ∧
+                (∀ (i : Fin r), (Set.range fun (x : Fin n × Fin n) => FormalAudit.line (v i x)).ncard = n ^ 2) ∧
+                  Function.Injective fun (i : Fin r) (x : Fin n × Fin n) => FormalAudit.line (v i x)
+FormalAudit.coordinates {R A : Type} [Fintype A] (v : R → A × A → EuclideanSpace ℂ A) :
+  (∃ Q, Q.state = v) ↔ FormalAudit.PaperFamily v
+FormalAudit.kronecker {A : Type} [Fintype A] (u w : EuclideanSpace ℂ A) (a b : A) :
+  ((FormalAudit.tensorCoordinates A) (u ⊗ₜ[ℂ] w)).ofLp (a, b) = u.ofLp a * w.ofLp b
+FormalAudit.upper_exact {R A : Type} [Fintype A] {v : R → A × A → EuclideanSpace ℂ A} [Fintype R] [Nontrivial A]
+  (h : FormalAudit.PaperFamily v) : 2 * Fintype.card R ≤ Fintype.card A - 1
+'QuantumLatin.eventual_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.Maximal.as_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.classical_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.cycle_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumLatin.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.tensor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.eventual_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.upper_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.upper_strict_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FormalAudit.upper_rank_exact {R A : Type} [Fintype A] {v : R → A × A → EuclideanSpace ℂ A} [Fintype R] [Nontrivial A]
+  (h : FormalAudit.PaperFamily v) : 3 * Fintype.card R ≤ Fintype.card A
+FormalAudit.upper_finite_exact {R A : Type} [Fintype A] {v : R → A × A → EuclideanSpace ℂ A} [Fintype R] [Nonempty R]
+  [Nontrivial A] (h : FormalAudit.PaperFamily v) (k : ℕ) (hk : 2 ≤ k)
+  (small : (↑(Fintype.card A) - 1) / ↑(Fintype.card R) < ↑k + 1) :
+  have n := ↑(Fintype.card A);
+  have r := ↑(Fintype.card R);
+  have p := (n - 1) / r;
+  have q := n / (r + 1);
+  have C := ↑k * (p - 1) * (↑k - 1) / (↑k + 1 - p);
+  n ≤ C / (↑k - 1) * ↑((⌈C⌉₊ - 2).choose (k - 2)) * (q ^ (k - 1) - 1)
+'FormalAudit.upper_rank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.upper_finite_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FormalAudit.exact_mass {R A : Type} [Fintype A] {v : R → A × A → EuclideanSpace ℂ A} [Fintype R]
+  (h : FormalAudit.PaperFamily v) (i : R) {d : ℕ} (hd : 1 ≤ d) (W : Submodule ℂ (EuclideanSpace ℂ A))
+  (hw : Module.finrank ℂ ↥W = d) (a : EuclideanSpace ℂ A) (ha : a ∈ W) :
+  ∑ s with v i s ∈ W, ‖inner ℂ a (v i s)‖ ^ 2 ≤ (↑(Fintype.card A) / (↑(Fintype.card R) + 1)) ^ (d - 1) * ‖a‖ ^ 2
+FormalAudit.exact_plogp {R A : Type} [Fintype A] {v : R → A × A → EuclideanSpace ℂ A} [Fintype R] [Nonempty R]
+  [Nontrivial A] (h : FormalAudit.PaperFamily v)
+  (hl : 1000000 ≤ Real.log ((↑(Fintype.card A) - 1) / ↑(Fintype.card R))) :
+  have p := (↑(Fintype.card A) - 1) / ↑(Fintype.card R);
+  Real.log ↑(Fintype.card A) ≤ p * Real.log p + 300000 * p
+FormalAudit.exact_sizes (n : ℕ) : FormalAudit.attainable n = {r | M (Fin r) n}
+FormalAudit.exact_greatest {n : ℕ} (hn : 2 ≤ n) :
+  IsGreatest (FormalAudit.attainable n) (sSup (FormalAudit.attainable n))
+FormalAudit.exact_max_rank {n : ℕ} (hn : 2 ≤ n) : 3 * sSup (FormalAudit.attainable n) ≤ n
+FormalAudit.exact_asymptotic :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ↑(sSup (FormalAudit.attainable n)) ≤
+      ↑n / Real.log ↑n * (Real.log (Real.log ↑n) - Real.log (Real.log (Real.log ↑n)) + 300001)
+FormalAudit.effective_exact {r n : ℕ} (hr : 2 ≤ r) (hn : 2 ^ 20 * (2 * r) ^ 100 ≤ n) : ∃ v, FormalAudit.PaperFamily v
+FormalAudit.lower_exact {n : ℕ} (hn : 2 ^ 220 ≤ n) : (↑n / 2 ^ 20) ^ 100⁻¹ / 4 ≤ ↑(sSup (FormalAudit.attainable n))
+'FormalAudit.exact_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.exact_plogp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.exact_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.exact_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.exact_max_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.exact_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.effective_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.lower_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FormalAudit.short_exact {n : ℕ} (hn : 5639 ≤ n) : ∃ v, FormalAudit.PaperFamily v
+FormalAudit.pairs_exact {n : ℕ} (hn : 1239 ≤ n) : ∃ v, FormalAudit.PaperFamily v
+FormalAudit.pair_member {n : ℕ} (hn : 1239 ≤ n) : 2 ∈ FormalAudit.attainable n
+'FormalAudit.short_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.pairs_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FormalAudit.pair_member' depends on axioms: [propext, Classical.choice, Quot.sound]

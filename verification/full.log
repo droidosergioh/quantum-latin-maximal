@@ -1,0 +1,516 @@
+Mode full with cross-checks
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+
+$ node --version
+v18.19.1
+Passed in 0.07 s
+
+$ python3 -IB code/pairs/inputs.py
+Order 64 and inner lists of order 32 passed. Three sum maps, 64 images each.
+Order 22 passed. Four classical squares, 484 words, 15 bijections.
+All 215 nontrivial equality patterns of the three-factor argument passed.
+Passed in 0.06 s
+
+$ python3 -IB code/pairs/pairs.py
+n=27: 729 rays per square, 9477 row and 9477 column pairs, 265356 product pairs, 107892 orthogonal in both
+n=32: 1024 rays per square, 15872 row and 15872 column pairs, 523776 product pairs, 343552 orthogonal in both
+n=125: 2 point sets, all difference tests passed
+n=343: 3 point sets, all difference tests passed
+Passed in 2.85 s
+
+$ python3 -IB code/pairs/check_cycle.py
+Direct cyclotomic sums match for all 22 ordered triples below 27 (8620 differences) and 8 further triples (8693 differences).
+Order 8 has 30 lines through zero, 120 complementary pairs, and no mutually complementary triple.
+Allowing repeated words gives an orthogonal pair at order 8 with eight model rays.
+All normalized fixed-r,s triples force constant q and distinct v for 9 factor choices, including the extra pairwise zeros at [(3, 6), (4, 4), (6, 3)].
+Last factor 3 has two possible pattern sets. Balance fails at 18, and the projection count at 24 needs 192 units in 144 cells.
+Middle factor 3 has 720 matchings, 3132 ordered compatible pairs and no compatible triple.
+Order 27 has 729 rays per square. All 265356 product pairs and 18954 line pairs pass.
+Passed in 1.50 s
+
+$ python3 -IB code/pairs/coverage.py
+All n >= 1239. Largest start 4214 tail 4095
+Passed in 0.35 s
+
+$ python3 -IB code/pairs/check_cubes.py
+Residue arrangements for 766 moduli passed.
+q= 4   order    64    2 outputs   252 line comparisons
+q= 7   order   343    4 outputs   2736 line comparisons
+q= 8   order   512    4 outputs   4088 line comparisons
+q= 9   order   729    5 outputs   7280 line comparisons
+q=11   order  1331    6 outputs   15960 line comparisons
+q=13   order  2197    7 outputs   30744 line comparisons
+q=16   order  4096    8 outputs   65520 line comparisons
+q=17   order  4913    9 outputs   88416 line comparisons
+PASS   cube examples
+Passed in 2.01 s
+
+$ python3 -IB code/pairs/check_layers.py
+(3, 3, 11, 1) I (99, 33) difference cases 123054
+(4, 3, 11, 1) I (132, 44) difference cases 218765
+(3, 4, 11, 1) I (132, 33) difference cases 225420
+(3, 4, 13, 1) I (156, 39) difference cases 314844
+(4, 3, 13, 1) I (156, 52) difference cases 305549
+(5, 3, 11, 1) I (165, 55) difference cases 341822
+(5, 3, 13, 1) I (195, 65) difference cases 477422
+(7, 3, 11, 1) I (231, 77) difference cases 669974
+(5, 4, 13, 1) I (260, 65) difference cases 874572
+(5, 4, 11, 1) I (220, 55) difference cases 626172
+(3, 3, 5, 0) I (45, 0) difference cases 5624
+(3, 3, 7, 0) I (63, 0) difference cases 11024
+(4, 4, 5, 2) I (80, 40) difference cases 112397
+(3, 5, 7, 2) I (105, 42) difference cases 186540
+Passed 4493179 difference cases and rejected a misaligned singleton.
+Passed in 15.83 s
+
+$ node code/pairs/check_certificate.js
+Verified 1285 records {
+  layer: 295,
+  switch: 33,
+  delete: 19,
+  unit: 1,
+  weigh: 466,
+  fill: 465,
+  scale: 5,
+  inflate: 1
+}
+Finite targets below their progression starts 539
+Every order from 1239 to 4094
+All larger orders by 120 progressions
+Passed in 0.24 s
+
+$ node code/pairs/test_explanations.js
+Proof extraction passed for 539 finite targets and 2557 progression targets.
+Rejected 17 corruptions.
+Passed in 0.31 s
+
+$ python3 -IB code/pairs/check_alt.py --self-test --expand
+Input SHA-256 3596dd8373547c955f7be5cae5cf0a5fec803e969e2d427f66ec6d0a705bf4de
+Constructive checks: 17 incomplete OAs, C2(3), C2(10), C3(4).
+C4(5..487 except 6,10): {'field': 235, 'direct': 22, 'one': 43, 'two': 75, 'product': 106}, max coprime gap 6 mod 30.
+Expanded classical arrays through 100
+Expanded classical arrays through 200
+Expanded classical arrays through 300
+Expanded classical arrays through 400
+Expanded 481 complete OAs, 38618934 words, 579284010 ordered pairs.
+Rosin: all 15 finite difference lists and all 15 OA(484,6,22,2) projections passed
+Order 27, 32 and 64 examples checked. Switch inputs [7, 8, 11, 13, 17, 19, 23, 29, 41].
+Record counts 1285 {'delete': 19, 'fill': 465, 'inflate': 1, 'layer': 295, 'scale': 5, 'switch': 33, 'unit': 1, 'weigh': 466}
+Required incomplete pairs [(3, 1), (4, 1), (4, 2), (5, 2), (6, 2), (6, 3), (7, 2), (7, 3), (8, 2), (9, 2), (10, 3), (11, 5), (13, 2), (13, 3), (13, 5), (13, 6)]
+C2 orders [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 26, 29, 31, 34, 37, 38, 39, 41, 43, 46, 47, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 73, 74, 78, 83, 84, 85, 86, 87, 89, 90, 94]
+C3 orders [4, 5, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 40, 41, 43, 46]
+C4 orders [5, 7, 8, 9, 11, 12, 13, 14, 17, 18, 19, 20, 23, 26, 29, 31, 34, 37, 38, 41, 46, 47, 58, 62, 67, 79, 83, 107, 109, 113, 139, 142, 146, 149, 151, 157, 158, 166]
+Weighted records without zero padding 52 including 6 without an earlier full base
+120 progressions, max 4214 at residue 14, tail 4095
+539 finite orders checked below their own starts
+Combined coverage n >= 1239
+Rejected 53 targeted corruptions
+One-unit changes to every hole, filler and multiplicity rejected: 2938
+Passed in 164.44 s
+
+$ python3 -IB ./build_certificate.py
+Wrote certificate.json
+Passed in 1.33 s
+Regenerated certificate matches byte for byte. 3596dd8373547c955f7be5cae5cf0a5fec803e969e2d427f66ec6d0a705bf4de
+
+$ python3 -IB code/nine/profiles.py code/nine/cases9.txt
+V target direct last factor V common masks [384]
+V target direct last factor T common masks [400]
+V target transpose last factor V common masks [3]
+V target transpose last factor T common masks [19]
+U targets have zero paths. V target paths {'VV': 8, 'VT': 4, 'TV': 4}
+Profiles [('TH', 66), ('TT', 86), ('UU', 68), ('VH', 22)]
+H targets and admissible partition counts [(('TH', 0), 52), (('TH', 1), 14), (('VH', 0), 22)]
+PASS. All residual profiles satisfy the hypotheses of the graph proof.
+Passed in 0.75 s
+
+$ python3 -IB code/nine/test_profiles.py
+Rejected 7 malformed residual lists.
+Passed in 1.93 s
+Checked syntax of 992901 deletion hints.
+
+$ g++ --version
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Passed in 0.01 s
+
+$ g++ -std=c++17 -O3 code/small/supports.cpp -o ./supports
+Passed in 1.10 s
+
+$ ./supports
+n=2  labeled ordered supports 0
+n=3  labeled ordered supports 0
+n=4  labeled ordered supports 0
+n=5  labeled ordered supports 0
+n=6  labeled ordered supports 270
+n=7  labeled ordered supports 47250
+Passed in 0.64 s
+
+$ g++ -std=c++17 -O3 code/small/obstruction8.cpp -o ./obstruction8
+Passed in 2.76 s
+
+$ ./obstruction8
+Initial normalized matrices 679
+Row-sorted patterns 827960, row/column types 585, after swap and transpose 171
+Extension round 171 -> 1
+Extension round 1 -> 0
+No admissible neighborhood at order 8.
+Passed in 32.31 s
+
+$ g++ -std=c++17 -O3 code/small/regular.cpp -o ./regular
+Passed in 2.29 s
+
+$ ./regular
+n 9, abelian, modulus 9, labels 6, nodes 4, survivors 0
+n 9, abelian, modulus 3, labels 24, nodes 13, survivors 0
+n 10, abelian, modulus 10, labels 204, nodes 20296, survivors 0
+n 10, dihedral, modulus 5, labels 1532, nodes 10625800, survivors 0
+n 11, abelian, modulus 11, labels 2, only (570,1476) and its swap
+Passed in 10.55 s
+
+$ g++ -std=c++17 -O3 code/independent-small/enum-check.cpp -o ./enum-check
+Passed in 2.84 s
+
+$ ./enum-check
+Order 2 rows 0 nodes 1 0 0 0 0 0 0 0 found 0
+Order 3 rows 0 nodes 1 0 0 0 0 0 0 0 found 0
+Order 4 rows 0 nodes 1 0 0 0 0 0 0 0 found 0
+Order 5 rows 30 nodes 1 6 6 0 0 0 0 0 found 0
+Order 6 rows 210 nodes 1 50 548 1434 1762 540 270 0 found 270 222/222 x 270
+Order 7 rows 980 nodes 1 260 16290 285776 2101456 8515142 7161420 356580 found 47250 223/223 x 47250
+Order 8 rows 1092 nodes 1 1092 149758 4656694 58659580 414069320 514389407 169855966 found 827960
+Passed in 88.91 s
+
+$ g++ -std=c++17 -O3 code/independent-small/row-check.cpp -o ./row-check
+Passed in 3.28 s
+
+$ ./row-check
+827960 patterns 585 types 171 classes
+survives 0 1122000/1122000/2211000/0011122/0011122/2200211/2200211
+round 1 in 171 out 1 tested 154216916 eligible 119669 branches 144353700 complete 124685201
+round 2 in 1 out 0 tested 154217546 eligible 119669 branches 144353700 complete 124685201
+Passed in 61.89 s
+
+$ g++ -std=c++17 -O3 code/independent-small/catalog-compare.cpp -o ./catalog-compare
+Passed in 6.08 s
+
+$ ./catalog-compare
+827960 patterns 585 types 171 classes
+Initial normalized matrices 679
+Row-sorted patterns 827960, row/column types 585, after swap and transpose 171
+All sorted patterns and both partitions agree.
+Independent survivor is original root 4 with 630 sorted candidates.
+All first-round tests at this root pass.
+Second-round results for the original representative by k 0000000
+Representative 1122000/1122000/2211000/0011122/0011122/2200211/2200211
+k=1 trials 630, nonempty row domains 0, wins 0
+k=2 trials 630, nonempty row domains 0, wins 0
+k=3 trials 630, nonempty row domains 0, wins 0
+k=4 trials 630, nonempty row domains 0, wins 0
+k=5 trials 630, nonempty row domains 0, wins 0
+k=6 trials 630, nonempty row domains 0, wins 0
+k=7 trials 630, nonempty row domains 0, wins 0
+Passed in 4.07 s
+
+$ python3 -IB code/independent-small/reg-direct.py
+10 False masks 192 used 84 labels 204 shapes Counter({(2, 5): 36, (5, 2): 36, (2, 6): 28, (6, 2): 28, (2, 4): 16, (4, 4): 16, (4, 2): 16, (2, 2): 12, (2, 7): 4, (4, 5): 4, (5, 4): 4, (7, 2): 4})
+10 True masks 252 used 222 labels 1532 shapes Counter({(2, 2): 240, (2, 5): 240, (5, 2): 240, (2, 4): 200, (4, 2): 200, (2, 6): 140, (6, 2): 140, (4, 4): 60, (2, 7): 20, (7, 2): 20, (4, 5): 16, (5, 4): 16})
+11 False masks 362 used 2 labels 2 shapes Counter({(5, 5): 2})
+[(570, 1476), (1476, 570)]
+{1, 3, 4, 5, 9} {2, 6, 7, 8, 10}
+1 [(4, 3), (5, 4)]
+2 [(3, 1), (5, 3)]
+3 [(1, 9), (4, 1)]
+4 [(5, 1), (9, 5)]
+5 [(9, 4), (3, 9)]
+phase coefficients Counter({4: 0, 3: 0, 5: 0, 1: 0, 9: 0}) RHS 55 pi
+Passed in 0.09 s
+
+$ g++ -std=c++17 -O3 code/independent-small/reg-check.cpp -o ./reg-check
+Passed in 3.50 s
+
+$ g++ -std=c++17 -O3 code/independent-small/reg-compare.cpp -o ./reg-compare
+Passed in 5.83 s
+
+$ g++ -std=c++17 -O3 code/independent-small/cover-check.cpp -o ./cover-check
+Passed in 3.91 s
+Group index 0, 204 labels
+
+$ ./reg-check
+labels 204 directed edges 9410 selfloops 4
+nodes 186 leaves 14 full cover 0 maxcover 17 maxD 2 survivors 0
+Passed in 0.01 s
+
+$ ./reg-compare
+labels 204 directed edges 9410 selfloops 4
+n 10, abelian, modulus 10, labels 204, nodes 20296, survivors 0
+Labels and ordered adjacency entries all match.
+Complete length-9 lists covering everything at least once 0, at least twice 0
+nodes 186 leaves 14 full cover 0 maxcover 17 maxD 2 survivors 0
+Passed in 2.97 s
+
+$ ./cover-check
+n 10, abelian, modulus 10, labels 204, nodes 20296, survivors 0
+Length 1 all 204 cover 0 distinct cover 0
+Length 2 all 4707 cover 0 distinct cover 0
+Length 3 all 50092 cover 0 distinct cover 0
+Length 4 all 198443 cover 0 distinct cover 0
+Length 5 all 14 cover 0 distinct cover 0
+Length 6 all 15 cover 0 distinct cover 0
+Length 7 all 16 cover 0 distinct cover 0
+Length 8 all 17 cover 0 distinct cover 0
+Length 9 all 18 cover 0 distinct cover 0
+Passed in 2.92 s
+Group index 1, 1532 labels
+
+$ ./reg-check
+labels 1532 directed edges 189350 selfloops 20
+nodes 709743 leaves 26122 full cover 106 maxcover 18 maxD 6 survivors 0
+Passed in 0.30 s
+
+$ ./reg-compare
+labels 1532 directed edges 189350 selfloops 20
+n 10, dihedral, modulus 5, labels 1532, nodes 10625800, survivors 0
+Labels and ordered adjacency entries all match.
+Complete length-9 lists covering everything at least once 0, at least twice 0
+nodes 709743 leaves 26122 full cover 106 maxcover 18 maxD 6 survivors 0
+Passed in 7.24 s
+
+$ ./cover-check
+n 10, dihedral, modulus 5, labels 1532, nodes 10625800, survivors 0
+Length 1 all 1532 cover 0 distinct cover 0
+Length 2 all 94685 cover 10 distinct cover 10
+Length 3 all 1283500 cover 160 distinct cover 160
+Length 4 all 5749895 cover 460 distinct cover 460
+Length 5 all 8153570 cover 200 distinct cover 200
+Length 6 all 5266105 cover 0 distinct cover 0
+Length 7 all 3697360 cover 0 distinct cover 0
+Length 8 all 3798335 cover 0 distinct cover 0
+Length 9 all 4027730 cover 0 distinct cover 0
+Passed in 8.24 s
+
+$ g++ -std=c++17 -O3 -fopenmp -DCROSSCHECK code/nine/order9.cpp -o ./order9
+Passed in 7.01 s
+Starting the order-nine enumeration on 3 thread(s).
+
+$ ./order9 3
+3.3884s first matrix 12676019 simple 57909 SQ 21093 classes 3858
+22.2203s first supports processed 1/3858
+40.2024s first supports processed 2/3858
+56.2223s first supports processed 3/3858
+61.581s first supports processed 4/3858
+74.5792s first supports processed 5/3858
+367.622s first supports processed 500/3858
+368.687s first supports processed 1000/3858
+368.713s first supports processed 1500/3858
+368.725s first supports processed 2000/3858
+368.727s first supports processed 2500/3858
+368.729s first supports processed 3000/3858
+368.73s first supports processed 3500/3858
+368.731s first supports processed 3858/3858
+369.276s parallel catalog 1078227
+Connected products 49 templates 241
+Generic U,G 179767, others 898460
+371.87s input 898460 parameters 450,2,0,0
+419.555s processed 100000/898460
+472.097s processed 200000/898460
+517.356s processed 300000/898460
+545.398s processed 400000/898460
+564.475s processed 500000/898460
+585.197s processed 600000/898460
+618.043s processed 700000/898460
+650.592s processed 800000/898460
+Failure records 974204 maximum length 9
+682.222s retained 14962
+682.243s input 14962 parameters 1500,5,0,0
+Failure records 17521 maximum length 10
+953.1s retained 1187
+953.1s input 1187 parameters 6500,9,0,0
+Failure records 912 maximum length 6
+1263.21s retained 432
+  remaining 432, pending 190.
+  9 / 225  22
+  9 / 234  8
+  9 / 333  66
+  27 / 27  1
+  27 / 225  1
+  27 / 234  1
+  27 / 2223  24
+  36 / 234  3
+  36 / 2223  14
+  45 / 225  1
+  225 / 225  3
+  225 / 234  6
+  225 / 333  1
+  225 / 2223  9
+  234 / 234  22
+  234 / 333  13
+  234 / 2223  62
+  333 / 333  86
+  333 / 2223  21
+  2223 / 2223  68
+signatures 4715 336214 partial 27438
+1273.82s input 432 parameters 9000,3,200,30
+1274.14s processed 100/432
+1276.16s processed 200/432
+1276.17s processed 300/432
+1276.49s processed 400/432
+Failure records 229 maximum length 4
+1281.31s retained 266
+  remaining 266, pending 24.
+  9 / 225  22
+  9 / 234  5
+  9 / 333  66
+  27 / 2223  12
+  234 / 2223  5
+  333 / 333  86
+  333 / 2223  2
+  2223 / 2223  68
+signatures 4427 311636 partial 26544
+1281.43s input 266 parameters 32000,6,1000,120
+1284.12s processed 100/266
+1284.4s processed 200/266
+Failure records 35 maximum length 3
+1342.23s retained 242
+  remaining 242, pending 0.
+  9 / 225  22
+  9 / 333  66
+  333 / 333  86
+  2223 / 2223  68
+END 242
+Passed in 1342.31 s
+Regenerated residual list matches byte for byte. e8c36951f178bea687ff1cafe4c783d1143203468031fc5a599a396714576538
+
+$ python3 -IB code/nine/profiles.py ./residual.txt
+V target direct last factor V common masks [384]
+V target direct last factor T common masks [400]
+V target transpose last factor V common masks [3]
+V target transpose last factor T common masks [19]
+U targets have zero paths. V target paths {'VV': 8, 'VT': 4, 'TV': 4}
+Profiles [('TH', 66), ('TT', 86), ('UU', 68), ('VH', 22)]
+H targets and admissible partition counts [(('TH', 0), 52), (('TH', 1), 14), (('VH', 0), 22)]
+PASS. All residual profiles satisfy the hypotheses of the graph proof.
+Passed in 0.87 s
+Local binary catalog SHA-256 ab432ffb4bca35a2e9f405ef1a6f48caae758721ee07c2f0849f5dba90830009
+Checked syntax of 992901 deletion hints.
+Regenerated all five lists of deletion hints byte for byte.
+
+$ g++ -std=c++17 -O3 -fopenmp code/crosscheck/independent.cpp -o ./independent
+Passed in 11.49 s
+
+$ ./independent res prod first
+parts T 280
+parts U 1260
+parts V 378
+V target TV 4
+V target VT 4
+V target VV 8
+columns V: 384
+columns T: 400
+rows V: 3
+rows T: 19
+TH count 66
+TT count 86
+UU count 68
+VH count 22
+TH paths 0 count 52
+TH paths 1 count 14
+VH paths 0 count 22
+13675680 ordered partition comparisons after plane & width prefilter
+time 0.328133
+products: setups 10080 connected templates before quotient 6144 Gray candidates 1310064 distinct basic 22726 forms 49
+Connected products 49 templates 241
+Separate partition reserved 179767, active 898460
+time 3.04937
+independent first ordered 14074779 simple 70209 admissible 26685 forms 3858 permutations 4151584
+10.547s first matrix 12676019 simple 57909 SQ 21093 classes 3858
+All first supports coincide.
+time 10.7645
+Passed in 10.77 s
+
+$ g++ -std=c++17 -O3 -fopenmp code/crosscheck/test_columns.cpp -o ./test_columns
+Passed in 10.91 s
+
+$ ./test_columns
+Feasible column with multiplicities 2,3,2 found by both searches. Both node limits fail open.
+Infeasible mark excluded. Omitted deletion rejected.
+All 512 three by three matching tests passed.
+Passed in 0.99 s
+
+$ g++ -std=c++17 -O3 -fopenmp code/crosscheck/checks.cpp -o ./checks
+Passed in 12.89 s
+
+$ ./checks
+Transform tests 12140544
+signatures 5139 53930 partial 28194
+Reference signatures match on 128 pairs, 56428 ordered extendible marks, 1808 partial-prefix tests
+Passed in 0.66 s
+
+$ g++ -std=c++17 -O3 -fopenmp code/crosscheck/compare.cpp -o ./compare
+Passed in 12.89 s
+
+$ ./compare
+0.629932s, indexed 200000 permutations 482694
+1.33003s, indexed 400000 permutations 1081374
+2.07566s, indexed 600000 permutations 2346549
+2.77991s, indexed 800000 permutations 3035268
+3.49526s, indexed 1000000 permutations 3581619
+3.77983s, 1078227 pair classes.
+85.3868s, 1 supports, 622064848 nodes, 95580051 leaves, 7616672 matched, 3170377 new invalid, 273965 indexed hit
+91.7411s, 2 supports, 669047666 nodes, 102204557 leaves, 8236456 matched, 3566642 new invalid, 287054 indexed hit
+93.839s, 3 supports, 681518378 nodes, 103784264 leaves, 8581156 matched, 3848503 new invalid, 302194 indexed hit
+98.5459s, 4 supports, 702622405 nodes, 106308231 leaves, 9237365 matched, 4247638 new invalid, 417495 indexed hit
+134.317s, 5 supports, 788620832 nodes, 117254874 leaves, 14744566 matched, 7882805 new invalid, 465989 indexed hit
+139.623s, 6 supports, 805226110 nodes, 120566711 leaves, 15559183 matched, 8411456 new invalid, 487380 indexed hit
+140.864s, 7 supports, 814136182 nodes, 121634999 leaves, 15725395 matched, 8550590 new invalid, 499736 indexed hit
+145.962s, 8 supports, 835114202 nodes, 124201833 leaves, 16930479 matched, 9576055 new invalid, 517100 indexed hit
+163.171s, 9 supports, 877431168 nodes, 131414645 leaves, 19693720 matched, 11230108 new invalid, 621194 indexed hit
+167.753s, 10 supports, 895850720 nodes, 134377351 leaves, 20260961 matched, 11567531 new invalid, 714851 indexed hit
+168.387s, 11 supports, 898655911 nodes, 134848926 leaves, 20337761 matched, 11614134 new invalid, 725692 indexed hit
+172.417s, 12 supports, 908711649 nodes, 136812342 leaves, 20888744 matched, 12006485 new invalid, 729820 indexed hit
+173.182s, 13 supports, 911486066 nodes, 137455333 leaves, 20969509 matched, 12056951 new invalid, 735290 indexed hit
+173.418s, 14 supports, 913000721 nodes, 137713634 leaves, 20992394 matched, 12078035 new invalid, 736100 indexed hit
+174.148s, 15 supports, 917625707 nodes, 138405305 leaves, 21078632 matched, 12153881 new invalid, 738467 indexed hit
+176.487s, 16 supports, 924539061 nodes, 139672599 leaves, 21857489 matched, 12894141 new invalid, 740590 indexed hit
+182.382s, 17 supports, 941301046 nodes, 142373942 leaves, 23795967 matched, 14742197 new invalid, 752872 indexed hit
+184.893s, 18 supports, 950862779 nodes, 143813805 leaves, 24375314 matched, 15270141 new invalid, 766519 indexed hit
+185.556s, 19 supports, 954300794 nodes, 144492633 leaves, 24430855 matched, 15303753 new invalid, 783533 indexed hit
+456.786s, 300 supports, 1487327755 nodes, 313157264 leaves, 101733307 matched, 87547744 new invalid, 1067545 indexed hit
+545.132s, 600 supports, 1663702947 nodes, 380351038 leaves, 121381451 matched, 107029827 new invalid, 1077890 indexed hit
+546.624s, 900 supports, 1674742356 nodes, 382298518 leaves, 121473615 matched, 107118211 new invalid, 1078211 indexed hit
+547.683s, 1200 supports, 1682135475 nodes, 383796369 leaves, 121538741 matched, 107183284 new invalid, 1078227 indexed hit
+547.691s, 1500 supports, 1682316639 nodes, 383797408 leaves, 121538741 matched, 107183284 new invalid, 1078227 indexed hit
+547.698s, 1800 supports, 1682480659 nodes, 383798313 leaves, 121538741 matched, 107183284 new invalid, 1078227 indexed hit
+547.731s, 2100 supports, 1682976391 nodes, 383840289 leaves, 121539026 matched, 107183569 new invalid, 1078227 indexed hit
+547.731s, 2400 supports, 1682986254 nodes, 383840331 leaves, 121539026 matched, 107183569 new invalid, 1078227 indexed hit
+547.732s, 2700 supports, 1682998645 nodes, 383840488 leaves, 121539026 matched, 107183569 new invalid, 1078227 indexed hit
+547.732s, 3000 supports, 1683009369 nodes, 383840531 leaves, 121539026 matched, 107183569 new invalid, 1078227 indexed hit
+547.733s, 3300 supports, 1683020691 nodes, 383840607 leaves, 121539026 matched, 107183569 new invalid, 1078227 indexed hit
+547.733s, 3600 supports, 1683031053 nodes, 383840630 leaves, 121539026 matched, 107183569 new invalid, 1078227 indexed hit
+547.734s, 3858 supports, 1683046783 nodes, 383840868 leaves, 121539027 matched, 107183570 new invalid, 1078227 indexed hit
+Catalog equivalence classes agree exactly.
+Passed in 547.82 s
+
+$ g++ -std=c++17 -O3 -fopenmp code/crosscheck/columns.cpp -o ./columns
+Passed in 4.45 s
+
+$ ./columns
+Round 1, 883498 rejected pairs, 974204 proposed deletions, 14962 retained
+Searches 974204, nodes 29714406, full assignments examined 163911, unconfirmed 0
+Round 2, 13775 rejected pairs, 17521 proposed deletions, 1187 retained
+Searches 17521, nodes 10992419, full assignments examined 239451, unconfirmed 0
+Round 3, 755 rejected pairs, 912 proposed deletions, 432 retained
+Searches 912, nodes 2688656, full assignments examined 104102, unconfirmed 0
+Signatures 4715 paired 336214 partial 27438
+Round 4, 166 rejected pairs, 229 proposed deletions, 266 retained
+Searches 1821, nodes 159234, full assignments examined 35317, unconfirmed 0
+Signatures 4427 paired 311636 partial 26544
+Round 5, 24 rejected pairs, 35 proposed deletions, 242 retained
+Searches 790, nodes 408335, full assignments examined 37026, unconfirmed 0
+Verified 992901 zero deletions in 898218 discarded comparisons. All 242 residual cases agree.
+Passed in 272.53 s
+
+PASS full, elapsed 2681.58 s
