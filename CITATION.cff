@@ -7,6 +7,7 @@ authors:
     affiliation: "Independent researcher"
 type: software
 version: "1.0"
+doi: "10.5281/zenodo.25372802"
 repository-code: "https://github.com/droidosergioh/quantum-latin-maximal"
 license: [MIT, CC-BY-4.0, GPL-2.0-or-later]
 keywords:
@@ -14,3 +15,15 @@ keywords:
   - orthogonal arrays
   - transversal designs
   - Lean 4
+preferred-citation:
+  type: article
+  title: "Orthogonal quantum Latin squares of maximal cardinality in every sufficiently large order"
+  authors:
+    - family-names: "Hernandez Lopez"
+      given-names: "Sergio"
+      affiliation: "Independent researcher"
+  doi: "10.5281/zenodo.25372802"
+  url: "https://airr.science/papers/ARR-2026-7GER0KBCHX86ATWM/"
+  publisher:
+    name: "AIRR.SCIENCE"
+  date-published: "2026-12-17"

@@ -2,6 +2,8 @@
 
 **Sergio Hernandez Lopez** (Independent researcher) · December 2026 · [How to cite](CITATION.cff) · External peer review pending
 
+**Published:** [AIRR.SCIENCE ARR-2026-7GER0KBCHX86ATWM](https://airr.science/papers/ARR-2026-7GER0KBCHX86ATWM/), 17 December 2026 · DOI [10.5281/zenodo.25372802](https://doi.org/10.5281/zenodo.25372802)
+
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Formal proof guide](verification/FORMAL.md) · [Finite computations](verification/COMPUTATIONS.md) · [Input provenance](verification/INPUTS.md)
 
 A square of order $n$ contains $n^2$ unit vectors. Every row and column is an orthonormal basis. Maximal cardinality means that the $n^2$ rays are all different, separately in each square. Orthogonality of two squares means that the corresponding products give a basis of the complex tensor product.
